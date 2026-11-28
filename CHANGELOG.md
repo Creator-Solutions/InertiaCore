@@ -18,6 +18,16 @@ Minimal API apps can now be published with `PublishAot=true`.
 - **`samples/aot`** AOT-published sample app with CI verification.
 - **`docs/guide/aot.md`** listing unsupported scenarios.
 
+### Cursor pagination (IN-75)
+
+Keyset pagination with opaque, tamper-proof cursors for infinite scroll.
+
+#### Added
+
+- **`ToInertiaCursorPageAsync`** returning a `ScrollProp` with previous/next cursors.
+- **`OrderBy`** with ascending/descending support and `TieBreakerProperty`.
+- **`InertiaCursorException`** converted to a 400-style validation response by `UseInertia()`.
+
 ### JSON serialization options (IN-76)
 
 Consumers can now plug in custom `JsonSerializerOptions`, including source-generated
