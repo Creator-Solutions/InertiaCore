@@ -10,7 +10,7 @@
         <RootNamespace>InertiaCore.TypeGen</RootNamespace>
         <AssemblyName>InertiaCore.TypeGen</AssemblyName>
 
-        <Version>0.3.0</Version>
+        <Version>0.3.1</Version>
         <PackageId>InertiaCore.TypeGen</PackageId>
         <Authors>Creator-Solutions</Authors>
         <Description>Generates TypeScript declarations for InertiaCore [InertiaPage] props.</Description>
