@@ -179,6 +179,47 @@ var result = query.ToInertiaPageAsync(page: req.Query.Int32("page"), pageSize: r
 
 The pagination helpers provide the same `data`/`links`/`meta` shape used by SSR, eliminating the need for custom pagination adapters.
 
+## Infinite scroll (cursor pagination)
+
+For large or append-only lists, use keyset pagination with an opaque, tamper-proof
+cursor instead of page numbers:
+
+```csharp
+using InertiaCore.Pagination;
+
+var scroll = await inertia.ToInertiaCursorPageAsync(
+    items,
+    new List<OrderBy>
+    {
+        new OrderBy(nameof(Item.CreatedAt), SortDirection.Descending)
+        {
+            TieBreakerProperty = nameof(Item.Id)
+        }
+    },
+    cursor,
+    size: 25);
+```
+
+`ToInertiaCursorPageAsync` returns a `ScrollProp` whose metadata carries the previous,
+next and current cursors for `Inertia.Scroll`.
+
+### Ordering and tie-breakers
+
+- Multiple `OrderBy` keys are supported, each ascending or descending.
+- When a sort value can repeat, set `TieBreakerProperty` to a unique key such as the
+  primary key. The tie-breaker is applied ascending.
+- Without a unique tie-breaker, duplicate sort values throw `InvalidOperationException`.
+
+### Tampered cursors
+
+Altered or unreadable cursors throw `InertiaCursorException`. With `UseInertia()` this
+becomes a 400-style validation response with a `cursor` error instead of an exception.
+
+### Index recommendations
+
+Add a composite index on the ordering columns followed by the tie-breaker, in the same
+directions used by the query, so each keyset seek stays cheap.
+
 ## See Also
 
 - [SSR documentation](/guide/ssr) – For SSR response handling
